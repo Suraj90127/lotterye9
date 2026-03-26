@@ -105,7 +105,7 @@ function connectsockets(checkID, host) {
 
 // Usage example
 const typeid1 = 5; // Change this based on your needs
-const host = 'https://admin.bdg-club.vip';
+const host = 'https://lotterye9.com';
 const activeVoice = true; // or false, depending on your needs
 
 
