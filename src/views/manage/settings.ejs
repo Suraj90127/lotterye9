@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <link rel="stylesheet" href="/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link href="//cdn.jsdelivr.net/npm/@sweetalert2/theme-dark@4/dark.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.7/axios.min.js"
+        integrity="sha512-NQfB/bDaB8kaSXF8E77JjhHG5PM6XVRxvHzkZiwl3ddWCEPBa23T76MuWSwAJdMGJnmQqM0VeY9kFszsrBEFrQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+        </script>
+    <style>
+        .form-group {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 5px;
+            /* box-shadow: 0 0 5px #2ecc71; */
+            background-color: #141b26;
+            color: white;
+        }
+
+        .form-group button {
+            margin-top: 30px;
+        }
+        
+        
+       
+    
+        a {
+    color: #007bff;
+    text-decoration: none;
+    background-color: #192434;
+  }
+ 
+    
+    
+    [class*=sidebar-dark-] .sidebar a {
+    color: #9cc6ff;
+    background-color: #192434;
+}
+    
+
+
+
+.content-wrapper {
+    background-color: #ffff;
+}
+
+.card-header {
+    background-color: #192434;
+    border-bottom: 1px solid rgba(0, 0, 0, .125);
+    padding: .75rem 1.25rem;
+    position: relative;
+    border-top-left-radius: .25rem;
+    border-top-right-radius: .25rem;
+}
+
+.btn-tool {
+    background-color: transparent;
+    color: #040404;
+    font-size: .875rem;
+    margin: -.75rem 0;
+    padding: .25rem .5rem;
+}
+
+
+.navbar-dark {
+    background-color: #003264;
+    border-color: #557b9d;
+}
+
+
+.dark-mode .navbar-dark {
+    background-color: #003264;
+    border-color: #000000;
+}
+
+.nav-sidebar .nav-item>.nav-link {
+    margin-bottom: .2rem;
+    
+}
+.content-wrapper{
+    background-color: #0e131b;;
+}
+
+.card{
+  background-color: #141b26;
+  color: white;
+}
+
+.form-group input{
+  background-color: #141b26;
+  outline: none;
+  border-color: #003264;
+  color: white !important;
+}
+.form-group input:focus{
+    background-color: #141b26;
+  outline: none;
+  border-color: #003264;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.form-group select{
+    background-color: #141b26;
+  outline: none;
+  border-color: #003264;
+  color: white !important;
+}
+.swal2-popup{
+    background-color: 141b26;
+}
+input[type="checkbox"] { margin-right: 10px; }
+    .status { margin-top: 20px; color: green; }
+
+      </style>
+   
+</head>
+
+<body class="hold-transition sidebar-mini">
+    <div class="wrapper">
+        <%- include('nav') %>
+            <div class="content-wrapper">
+                <section class="content-header">
+                    <div class="container-fluid">
+                        <div class="row mb-2">
+                            <div class="col-sm-6">
+                                <h1 class="text-white">Settings</h1>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /.container-fluid -->
+                </section>
+
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div style="padding: 10px 20px;margin-bottom: 200px;">
+                            
+                            <div class="form-group">
+                                    <div class="text-center">
+                                        <label for="quantity">Make Demo ID</label>
+                                    </div>
+                                    <input type="text" class="form-control" oninput="value=value.replace(/\D/g,'')"
+                                        id="demo-id" placeholder="Enter account ID"><br>
+                                    
+                                    <button type="submit" class="btn btn-primary" id="demo-username"
+                                        style="width: 100%;">Submit</button>
+                                </div>
+                                
+                                
+                            <div class="form-group">
+    <form id="mode-form">
+        <div class="text-center mb-2">
+            <label><strong>Enable/Disable Game Modes</strong></label>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="trx_mode">
+            <label class="form-check-label" for="trx_mode">TRX Mode</label>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="wingo30_mode">
+            <label class="form-check-label" for="wingo30_mode">Wingo 30</label>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="wingo1_mode">
+            <label class="form-check-label" for="wingo1_mode">Wingo 1</label>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="wingo3_mode">
+            <label class="form-check-label" for="wingo3_mode">Wingo 3</label>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="wingo5_mode">
+            <label class="form-check-label" for="wingo5_mode">Wingo 5</label>
+        </div>
+
+        <br>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit</button>
+        <div id="status" class="mt-2 text-center"></div>
+    </form>
+</div>
+
+
+                                
+                               <div class="form-group">
+                                    <div class="text-center">
+                                        <label for="quantity">Increase | Drecrease For Members</label>
+                                    </div>
+                                    <input type="text" class="form-control" oninput="value=value.replace(/\D/g,'')"
+                                        id="buff-id" placeholder="Enter account ID"><br>
+                                    <select class="form-select mb-4" id="buff-acc" aria-label="Default select example">
+                                        <option selected value="">----------- Select Function ----------</option>
+                                        <option value="1">Increase (+)</option>
+                                        <option value="2">Drecrease (-)</option>
+                                    </select>
+
+                                    <input type="text" class="form-control" oninput="value=value.replace(/\D/g,'')"
+                                        id="buff-money" placeholder="Enter Amount">
+                                    <button type="submit" class="btn btn-primary" id="buff-username"
+                                        style="width: 100%;">Submit</button>
+                                </div>
+                                
+                            <div class="form-group">
+                                    <div class="text-center">
+                                        <label for="quantity">Increase | Drecrease For need to bet Members</label>
+                                    </div>
+                                    <input type="text" class="form-control" oninput="value=value.replace(/\D/g,'')"
+                                        id="need-id" placeholder="Enter account ID"><br>
+                                    <select class="form-select mb-4" id="need-acc" aria-label="Default select example">
+                                        <option selected value="">----------- Select Function ----------</option>
+                                        <option value="1">Increase (+)</option>
+                                        <option value="2">Drecrease (-)</option>
+                                    </select>
+
+                                    <input type="text" class="form-control" oninput="value=value.replace(/\D/g,'')"
+                                        id="need-money" placeholder="Enter Amount">
+                                    <button type="submit" class="btn btn-primary" id="need-username"
+                                        style="width: 100%;">Submit</button>
+                                </div>
+
+                                <div class="form-group">
+                                             <!---------------------------------------------------------------->
+                                    <div class="text-center">
+                                        <label for="quantity">Manual Settings</label>
+                                    </div>
+
+                                    <label for="edit-momo-name_bank" style="color: #3498db;">Bank name</label>
+                                    <input type="text" class="form-control" placeholder="bank name"
+                                        id="edit-momo-name_bank" value=""><br>
+                                    <input type="text" class="form-control" placeholder="Wallet Owner Name"
+                                        id="edit-momo-name" value=""><br>
+                                    <input type="text" class="form-control" placeholder="UPI ID" id="edit-momo-info"
+                                        value=""><br>
+                                        <input type="text" class="form-control" placeholder="UPI ID second" id="edit-momo-info2"
+                                        value=""><br>
+                                           <input type="text" class="form-control" placeholder="UPI ID third" id="edit-momo-info3"
+                                        value=""><br>
+                                    <input type="text" class="form-control" placeholder="USDT Wallet Address"
+                                        id="edit-momo-qr" value=""><br>
+                                    <button type="submit" class="btn btn-primary edit-momo"
+                                        style="width: 100%;">Submit</button>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="text-center">
+                                        <label for="telegram">Telegram</label>
+                                    </div>
+                                    <label for="telegram" style="color: #3498db;">Telegram</label>
+                                    <input type="text" class="form-control" id="telegram"
+                                        placeholder="Enter Telegram Link" value=""><br>
+                                    <label for="cskh" style="color: #3498db;">Online Services</label>
+                                    <input type="text" class="form-control" id="cskh" placeholder="Online Services"
+                                        value=""><br>
+                                    <label for="myapp_web" style="color: #3498db;">App Download Link</label>
+                                    <input type="text" class="form-control" id="myapp_web" placeholder="Enter App Link"
+                                        value=""><br>
+                                    <button type="submit" class="btn btn-primary telegram"
+                                        style="width: 100%;">Submit</button>
+                                </div>
+                                
+                                
+                                 <div class="form-group">
+                                    <div class="text-center">
+                                        <label for="telegram">Add USDT</label>
+                                    </div>
+                                   
+                                    <label for="cskh" style="color: #3498db;">UID number</label>
+                                    <input type="text" class="form-control" id="phoneA" placeholder="enter uid"
+                                        value=""><br>
+                                    <label for="myapp_web" style="color: #3498db;">USDT</label>
+                                    <input type="text" class="form-control" id="usdtA" placeholder="Enter usdt"
+                                        value=""><br>
+                                    <button type="submit" class="btn btn-primary " onclick="MyUsdt()"
+                                        style="width: 100%;">Submit</button>
+                                </div>
+
+
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <script src="/plugins/jquery/jquery.min.js"></script>
+    <script src="/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/dist/js/adminlte.min.js"></script>
+    <script src="/js/admin/admin.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
+    <script>
+    
+    
+    
+    
+    
+    function MyUsdt(){
+    let phoneA=$("#phoneA").val().trim()
+    let usdtA=$("#usdtA").val().trim()
+    
+     $.ajax({
+            type: "POST",
+            url: "/admin/manager/addust",
+            data: "data",
+                 data: {
+                    phone: phoneA,
+                    usdt: usdtA,
+                },
+                dataType: "json",
+            success: function (response) {
+            if (response.status) {
+                        Swal.fire(
+                            'Good job!',
+                            'You clicked the button!',
+                            'success'
+                        )
+                    } else if (response.message == 2) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Phone number does not exist',
+                        })
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'An unknown error !',
+                        })
+                    }
+            }
+        });
+        
+    }
+    
+    
+    
+    
+        $.ajax({
+            type: "POST",
+            url: "/admin/manager/settings/get",
+            data: "data",
+            dataType: "json",
+            success: function (response) {
+                let bank = response.datas[0];
+                let momo = response.datas[0];
+                console.log("FFF",momo)
+                $('#edit-momo-name_bank').val(momo?.name_bank);
+                $('#edit-momo-name').val(momo.name_user);
+                $('#edit-momo-info').val(momo.stk);
+                 $('#edit-momo-info2').val(momo.upi2);
+                  $('#edit-momo-info3').val(momo.upi3);
+                $('#edit-momo-qr').val(momo.usdt);
+
+                // $('#edit-momo-qr').val(momo.qr_code_image);
+
+                $('#telegram').val(response.settings[0].telegram);
+                $('#cskh').val(response.settings[0].cskh);
+                $('#myapp_web').val(response.settings[0].app);
+            }
+        });
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('mode-form');
+        const statusDiv = document.getElementById('status');
+  // List of all mode keys
+            const modeKeys = ['trx_mode', 'wingo30_mode', 'wingo1_mode', 'wingo3_mode', 'wingo5_mode'];
+
+        // Load initial mode values
+   fetch('/modes')
+    .then(res => res.json())
+    .then(data => {
+        if (data.status) {
+            // The data is an array with one object, so we take the first element
+            const modes = data.data[0];
+            
+          
+            
+            modeKeys.forEach(key => {
+                const checkbox = document.getElementById(key);
+                if (checkbox) {
+                    // Set checked state based on the value (1 = checked, 0 = unchecked)
+                    checkbox.checked = modes[key] === 1;
+                    
+                    // Optional: Update visual appearance if you have a function for that
+                    if (typeof updateCheckedVisual === 'function') {
+                        updateCheckedVisual(key, modes[key] === 1);
+                    }
+
+                    // Add listener for visual change
+                    checkbox.addEventListener('change', function() {
+                        if (typeof updateCheckedVisual === 'function') {
+                            updateCheckedVisual(key, this.checked);
+                        }
+                    });
+                }
+            });
+        }
+    })
+    .catch(error => {
+        console.error('Error fetching modes:', error);
+        document.getElementById('status').textContent = 'Error loading modes';
+    });
+    
+    function updateCheckedVisual(key, isChecked) {
+    const label = document.querySelector(`label[for="${key}"]`);
+    if (label) {
+        if (isChecked) {
+            label.style.fontWeight = 'bold';
+            label.style.color = 'green';
+        } else {
+            label.style.fontWeight = 'normal';
+            label.style.color = '';
+        }
+    }
+}
+    
+    
+
+        // Submit form
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const payload = {};
+            modeKeys.forEach(key => {
+                payload[key] = document.getElementById(key).checked ? 1 : 0;
+            });
+
+            fetch('/modes', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(res => res.json())
+                .then(response => {
+                    if (response.status) {
+                        statusDiv.textContent = 'Updated successfully!';
+                        statusDiv.className = 'text-success';
+                    } else {
+                        statusDiv.textContent = 'Update failed!';
+                        statusDiv.className = 'text-danger';
+                    }
+                })
+                .catch(err => {
+                    statusDiv.textContent = 'Server error!';
+                    statusDiv.className = 'text-danger';
+                    console.error(err);
+                });
+        });
+    });
+</script>
+
+
+    <script>
+        function sendRequest(params1, params2, typer) {
+            $.ajax({
+                type: "POST",
+                url: "/manage/admin/settings",
+                data: {
+                    params1: params1,
+                    params2: params2,
+                    typer: typer,
+                },
+                dataType: "json",
+                success: function (response) {
+                   Swal.fire(
+                            'Good job!',
+                            'You clicked the button!',
+                            'success'
+                        )
+                }
+            });
+        }
+
+        function sendRequestBank(name_bank = '', name = '', info = '', qr = '', typer = '') {
+            $.ajax({
+                type: "POST",
+                url: "/admin/manager/settings/bank",
+                data: {
+                    name_bank: name_bank,
+                    name: name,
+                    info: info,
+                    qr: qr,
+                    typer: typer
+                },
+                dataType: "json",
+                success: function (response) {
+                    Swal.fire(
+                        'Good job!',
+                        'Updated Successfully!',
+                        'success'
+                    )
+                }
+            });
+        }
+        $('.buff-money').click(function (e) {
+            e.preventDefault();
+            const phone = $('#buff-phone').val();
+            const money = $('#buff-money').val();
+            const checkMoney = $.isNumeric(money);
+            if (phone && checkMoney) {
+                sendRequest(phone, money, "buff");
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Empty or Wrong Details',
+                })
+            }
+        });
+
+        const alertMessage = (text) => {
+            const msg = document.createElement('div');
+            msg.setAttribute('data-v-1dcba851', '');
+            msg.className = 'msg';
+
+            const msgContent = document.createElement('div');
+            msgContent.setAttribute('data-v-1dcba851', '');
+            msgContent.className = 'msg-content v-enter-active v-enter-to';
+            msgContent.style = '';
+            msgContent.textContent = text;
+
+            msg.appendChild(msgContent);
+            document.body.appendChild(msg);
+
+            setTimeout(() => {
+                msgContent.classList.remove('v-enter-active', 'v-enter-to');
+                msgContent.classList.add('v-leave-active', 'v-leave-to');
+
+                setTimeout(() => {
+                    document.body.removeChild(msg);
+                }, 100);
+            }, 1000);
+        }
+
+        $('.edit-momo').click(async (e) => {
+            try {
+                e.preventDefault();
+                const bank_name = $('#edit-momo-name_bank').val();
+                const username = $('#edit-momo-name').val();
+                const upi_id = $('#edit-momo-info').val();
+               const upi_id2 = $('#edit-momo-info2').val();
+               const upi_id3 = $('#edit-momo-info3').val();
+                const usdt_wallet_address = $('#edit-momo-qr').val();
+
+                const response = await axios.post("/admin/manager/settings/bank", {
+                    bank_name,
+                    username,
+                    upi_id,
+                    upi_id2,
+                    upi_id3,
+                    usdt_wallet_address,
+                    typer: 'bank'
+                })
+
+                if (response.data.status == true) {
+                        Swal.fire(
+                            'Good job!',
+                            'Your Links Updated Successfully!',
+                            'success'
+                        )
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Empty or Wrong',
+                        })
+                    }
+            } catch (error) {
+                console.log(error)
+            }
+        });
+      
+        $('.telegram').click(function (e) {
+            e.preventDefault();
+            const telegram = $('#telegram').val();
+            const cskh = $('#cskh').val();
+            const myapp_web = $('#myapp_web').val();
+            $.ajax({
+                type: "POST",
+                url: "/admin/manager/settings/cskh",
+                data: {
+                    telegram: telegram,
+                    cskh: cskh,
+                    myapp_web: myapp_web,
+                },
+                dataType: "json",
+                success: function (response) {
+                    if (response.status == true) {
+                        Swal.fire(
+                            'Good job!',
+                            'Your Links Updated Successfully!',
+                            'success'
+                        )
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Empty or Wrong',
+                        })
+                    }
+                }
+            });
+        });
+        
+        $('#need-username').click(function (e) {
+            e.preventDefault();
+            let id_user = $('#need-id').val().trim();
+            let buff_acc = $('#need-acc').val().trim();
+            let money_value = $('#need-money').val().trim();
+            if (id_user && buff_acc && money_value) {
+                $.ajax({
+                    type: "POST",
+                    url: "/admin/manager/settings/need",
+                    data: {
+                        id_user: id_user,
+                        buff_acc: buff_acc,
+                        money_value: money_value,
+                    },
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.status == true) {
+                            Swal.fire(
+                                'Good job!',
+                                'Data Added Successfully!',
+                                'success'
+                            )
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'User ID does not exist',
+                            })
+                        }
+                    }
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Please enter complete information',
+                })
+            }
+        });
+
+        $('#buff-username').click(function (e) {
+            e.preventDefault();
+            let id_user = $('#buff-id').val().trim();
+            let buff_acc = $('#buff-acc').val().trim();
+            let money_value = $('#buff-money').val().trim();
+            if (id_user && buff_acc && money_value) {
+                $.ajax({
+                    type: "POST",
+                    url: "/admin/manager/settings/buff",
+                    data: {
+                        id_user: id_user,
+                        buff_acc: buff_acc,
+                        money_value: money_value,
+                    },
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.status == true) {
+                            Swal.fire(
+                                'Good job!',
+                                'Data Added Successfully!',
+                                'success'
+                            )
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'User ID does not exist',
+                            })
+                        }
+                    }
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Please enter complete information',
+                })
+            }
+        });
+        
+        
+        $('#demo-username').click(function (e) {
+            e.preventDefault();
+            let id_user = $('#demo-id').val().trim();
+            
+            if (id_user) {
+                $.ajax({
+                    type: "POST",
+                    url: "/admin/manager/settings/demo",
+                    data: {
+                        id_user: id_user
+                    },
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.status == true) {
+                            Swal.fire(
+                                'Good job!',
+                                'Data Added Successfully!',
+                                'success'
+                            )
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'User ID does not exist',
+                            })
+                        }
+                    }
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Please enter complete information',
+                })
+            }
+        });
+    </script>
+</body>
+
+</html>

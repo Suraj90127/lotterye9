@@ -1,0 +1,234 @@
+{
+  "functionStartTime": "2/3/2025, 11:22:56 pm",
+  "functionEndTime": "2/3/2025, 11:22:57 pm",
+  "sqlPeriod": "20250302100011074",
+  "periodFromAPI": "20250302100011074",
+  "newPeriod": "20250302100011075",
+  "oldPeriod": "20250302100011074",
+  "adminControl": "-1",
+  "apiResponseTime": "248ms",
+  "resultAmount": "0",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:23:57 pm",
+  "functionEndTime": "2/3/2025, 11:23:57 pm",
+  "sqlPeriod": "20250302100011074",
+  "periodFromAPI": "20250302100011075",
+  "newPeriod": "20250302100011076",
+  "oldPeriod": "20250302100011074",
+  "adminControl": "-1",
+  "apiResponseTime": "247ms",
+  "resultAmount": "3",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:24:56 pm",
+  "functionEndTime": "2/3/2025, 11:24:57 pm",
+  "sqlPeriod": "20250302100011076",
+  "periodFromAPI": "20250302100011076",
+  "newPeriod": "20250302100011077",
+  "oldPeriod": "20250302100011076",
+  "adminControl": "-1",
+  "apiResponseTime": "248ms",
+  "resultAmount": "5",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:25:57 pm",
+  "functionEndTime": "2/3/2025, 11:25:57 pm",
+  "sqlPeriod": "20250302100011078",
+  "periodFromAPI": "20250302100011077",
+  "newPeriod": "20250302100011077",
+  "oldPeriod": "20250302100011078",
+  "adminControl": "-1",
+  "apiResponseTime": "141ms",
+  "resultAmount": "0",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:26:58 pm",
+  "functionEndTime": "2/3/2025, 11:26:59 pm",
+  "sqlPeriod": "20250302100011079",
+  "periodFromAPI": "20250302100011078",
+  "newPeriod": "20250302100011078",
+  "oldPeriod": "20250302100011079",
+  "adminControl": "-1",
+  "apiResponseTime": "103ms",
+  "resultAmount": "2",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:27:57 pm",
+  "functionEndTime": "2/3/2025, 11:27:58 pm",
+  "sqlPeriod": "20250302100011080",
+  "periodFromAPI": "20250302100011079",
+  "newPeriod": "20250302100011079",
+  "oldPeriod": "20250302100011080",
+  "adminControl": "-1",
+  "apiResponseTime": "258ms",
+  "resultAmount": "2",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:28:57 pm",
+  "functionEndTime": "2/3/2025, 11:28:58 pm",
+  "sqlPeriod": "20250302100011079",
+  "periodFromAPI": "20250302100011080",
+  "newPeriod": "20250302100011081",
+  "oldPeriod": "20250302100011079",
+  "adminControl": "-1",
+  "apiResponseTime": "824ms",
+  "resultAmount": "3",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:29:56 pm",
+  "functionEndTime": "2/3/2025, 11:29:58 pm",
+  "sqlPeriod": "20250302100011081",
+  "periodFromAPI": "20250302100011081",
+  "newPeriod": "20250302100011082",
+  "oldPeriod": "20250302100011081",
+  "adminControl": "-1",
+  "apiResponseTime": "845ms",
+  "resultAmount": "1",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:30:57 pm",
+  "functionEndTime": "2/3/2025, 11:30:57 pm",
+  "sqlPeriod": "20250302100011082",
+  "periodFromAPI": "20250302100011082",
+  "newPeriod": "20250302100011083",
+  "oldPeriod": "20250302100011082",
+  "adminControl": "-1",
+  "apiResponseTime": "240ms",
+  "resultAmount": "7",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:31:56 pm",
+  "functionEndTime": "2/3/2025, 11:31:57 pm",
+  "sqlPeriod": "20250302100011082",
+  "periodFromAPI": "20250302100011083",
+  "newPeriod": "20250302100011084",
+  "oldPeriod": "20250302100011082",
+  "adminControl": "-1",
+  "apiResponseTime": "251ms",
+  "resultAmount": "1",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:32:57 pm",
+  "functionEndTime": "2/3/2025, 11:33:21 pm",
+  "sqlPeriod": "20250302100011083",
+  "periodFromAPI": "20250302100011084",
+  "newPeriod": "20250302100011085",
+  "oldPeriod": "20250302100011083",
+  "adminControl": "-1",
+  "apiResponseTime": "24209ms",
+  "resultAmount": "8",
+  "attempts": 7
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:33:58 pm",
+  "functionEndTime": "2/3/2025, 11:33:59 pm",
+  "sqlPeriod": "20250302100011086",
+  "periodFromAPI": "20250302100011085",
+  "newPeriod": "20250302100011085",
+  "oldPeriod": "20250302100011086",
+  "adminControl": "-1",
+  "apiResponseTime": "347ms",
+  "resultAmount": "5",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:34:58 pm",
+  "functionEndTime": "2/3/2025, 11:34:58 pm",
+  "sqlPeriod": "20250302100011085",
+  "periodFromAPI": "20250302100011086",
+  "newPeriod": "20250302100011087",
+  "oldPeriod": "20250302100011085",
+  "adminControl": "-1",
+  "apiResponseTime": "365ms",
+  "resultAmount": "6",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:35:56 pm",
+  "functionEndTime": "2/3/2025, 11:35:57 pm",
+  "sqlPeriod": "20250302100011086",
+  "periodFromAPI": "20250302100011087",
+  "newPeriod": "20250302100011088",
+  "oldPeriod": "20250302100011086",
+  "adminControl": "-1",
+  "apiResponseTime": "842ms",
+  "resultAmount": "8",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:50:58 pm",
+  "functionEndTime": "2/3/2025, 11:50:59 pm",
+  "sqlPeriod": "20250302100011102",
+  "periodFromAPI": "20250302100011102",
+  "newPeriod": "20250302100011103",
+  "oldPeriod": "20250302100011102",
+  "adminControl": "-1",
+  "apiResponseTime": "825ms",
+  "resultAmount": "9",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:51:56 pm",
+  "functionEndTime": "2/3/2025, 11:51:57 pm",
+  "sqlPeriod": "20250302100011103",
+  "periodFromAPI": "20250302100011103",
+  "newPeriod": "20250302100011104",
+  "oldPeriod": "20250302100011103",
+  "adminControl": "8",
+  "apiResponseTime": "887ms",
+  "resultAmount": "2",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:52:57 pm",
+  "functionEndTime": "2/3/2025, 11:52:57 pm",
+  "sqlPeriod": "20250302100011103",
+  "periodFromAPI": "20250302100011104",
+  "newPeriod": "20250302100011105",
+  "oldPeriod": "20250302100011103",
+  "adminControl": "-1",
+  "apiResponseTime": "251ms",
+  "resultAmount": "5",
+  "attempts": 0
+}
+
+{
+  "functionStartTime": "2/3/2025, 11:53:58 pm",
+  "functionEndTime": "2/3/2025, 11:53:59 pm",
+  "sqlPeriod": "20250302100011106",
+  "periodFromAPI": "20250302100011105",
+  "newPeriod": "20250302100011105",
+  "oldPeriod": "20250302100011106",
+  "adminControl": "-1",
+  "apiResponseTime": "86ms",
+  "resultAmount": "4",
+  "attempts": 0
+}
+
